@@ -1,6 +1,6 @@
 {
   "name": "@ciceksepeti/cui-radio-group",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "ÇiçekSepeti Radio Group Component",
   "author": "ciceksepeti",
   "main": "dist/src/index.js",
