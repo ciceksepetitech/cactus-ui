@@ -133,6 +133,35 @@ describe('radio group component tests', () => {
     onChangeMock.mockClear();
   });
 
+  test('radio group component onchange should be called on click when value is an empty string', async () => {
+    const user = userEvent.setup();
+    const onChangeMock = jest.fn();
+    render(<Component value="" onChange={onChangeMock} />);
+
+    const banana = screen.getByText('banana');
+    await user.click(banana);
+
+    await waitFor(() => {
+      expect(onChangeMock).toHaveBeenCalledWith('banana', 'banana', 'fruits');
+    });
+  });
+
+  test('radio group component onchange should be called on arrow key when value is an empty string', async () => {
+    const user = userEvent.setup();
+    const onChangeMock = jest.fn();
+    render(<Component value="" onChange={onChangeMock} />);
+
+    const button1 = screen.getByText('button1');
+    await user.click(button1);
+
+    await user.tab();
+    await user.keyboard('{arrowright}');
+
+    await waitFor(() => {
+      expect(onChangeMock).toHaveBeenCalledWith('banana', 'banana', 'fruits');
+    });
+  });
+
   test('radio group component selected radio should be focused when tabbed from outside', async () => {
     const user = userEvent.setup();
     const { container } = render(<Component defaultValue="cherry" />);

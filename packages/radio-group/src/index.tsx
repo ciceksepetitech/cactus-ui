@@ -262,7 +262,7 @@ export const RadioGroup = forwardRef(
 
     const Component = as || 'div';
 
-    const isControlled = !!value;
+    const isControlled = props.value !== undefined;
 
     const [focusedRadioValue, setFocusedRadioValue] = useState<string>();
     const [selectedRadioValue, setSelectedRadioValue] = useState<string>(
